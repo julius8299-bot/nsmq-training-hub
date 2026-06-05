@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: #f7f8f3;
+  color: #15202b;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+.academic-grid {
+  background-image:
+    linear-gradient(rgba(21, 32, 43, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(21, 32, 43, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}

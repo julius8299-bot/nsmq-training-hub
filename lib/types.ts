@@ -1,0 +1,31 @@
+export type Subject = "MATHEMATICS" | "PHYSICS" | "CHEMISTRY" | "BIOLOGY";
+export type RoundType = "ROUND_ONE" | "SPEED_RACE" | "PROBLEM_OF_THE_DAY" | "TRUE_FALSE" | "RIDDLE";
+export type Difficulty = "EASY" | "MEDIUM" | "HARD" | "NSMQ_FINAL_LEVEL";
+
+export type TrainingQuestion = {
+  id: string;
+  subject: Subject;
+  topic: string;
+  subtopic: string;
+  roundType: RoundType;
+  difficulty: Difficulty;
+  timeLimitSeconds: number;
+  questionText: string;
+  answer: string;
+  acceptedAnswers: string[];
+  shortcutSolution: string;
+  fullSolution: string;
+  commonTrap: string;
+  encouragement: string;
+  repeatedPattern: string;
+  patternFamily: string;
+  sourceType: string;
+  sourceName?: string | null;
+  sourceUrl?: string | null;
+  sourceYear?: number | null;
+  contestStage?: string | null;
+  videoTimestamp?: string | null;
+  permissionStatus: string;
+  tags: string[];
+  riddleClues?: { clueNumber: number; clueText: string; points: number }[];
+};

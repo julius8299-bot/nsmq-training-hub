@@ -1,0 +1,149 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  STUDENT
+  COACH
+  ADMIN
+  GUEST
+}
+
+enum Subject {
+  MATHEMATICS
+  PHYSICS
+  CHEMISTRY
+  BIOLOGY
+}
+
+enum RoundType {
+  ROUND_ONE
+  SPEED_RACE
+  PROBLEM_OF_THE_DAY
+  TRUE_FALSE
+  RIDDLE
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+  NSMQ_FINAL_LEVEL
+}
+
+enum SourceType {
+  ORIGINAL
+  PAST_QUESTION
+  PATTERN_VARIATION
+  TEACHER_CREATED
+  VIDEO_SOURCED
+  PDF_SOURCED
+}
+
+enum PermissionStatus {
+  ORIGINAL
+  PUBLIC
+  PRIVATE_REVIEW
+  NEEDS_PERMISSION
+  LICENSED
+}
+
+enum AttemptMode {
+  SELF_PRACTICE
+  FULL_CONTEST
+  SPEED_RACE
+  PROBLEM_OF_THE_DAY
+  TRUE_FALSE
+  RIDDLE
+}
+
+enum ContestMode {
+  SOLO
+  TEAM
+}
+
+model User {
+  id        String    @id @default(cuid())
+  name      String
+  email     String    @unique
+  role      Role      @default(STUDENT)
+  attempts  Attempt[]
+  createdAt DateTime  @default(now())
+}
+
+model Question {
+  id                String           @id @default(cuid())
+  subject           Subject
+  topic             String
+  subtopic          String
+  roundType         RoundType
+  difficulty        Difficulty
+  timeLimitSeconds  Int
+  questionText      String
+  answer            String
+  acceptedAnswers   Json
+  shortcutSolution  String
+  fullSolution      String
+  commonTrap        String
+  encouragement     String
+  repeatedPattern   String
+  patternFamily     String
+  sourceType        SourceType       @default(ORIGINAL)
+  sourceName        String?
+  sourceUrl         String?
+  sourceYear        Int?
+  contestStage      String?
+  videoTimestamp    String?
+  permissionStatus  PermissionStatus @default(ORIGINAL)
+  tags              Json
+  riddleClues       RiddleClue[]
+  attempts          Attempt[]
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+}
+
+model RiddleClue {
+  id         String   @id @default(cuid())
+  questionId String
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  clueNumber Int
+  clueText   String
+  points     Int
+}
+
+model Attempt {
+  id               String      @id @default(cuid())
+  userId           String?
+  questionId       String
+  userAnswer       String
+  isCorrect        Boolean
+  timeTakenSeconds Int?
+  pointsAwarded    Int
+  mode             AttemptMode
+  user             User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  question         Question    @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  createdAt        DateTime    @default(now())
+}
+
+model ContestSession {
+  id           String      @id @default(cuid())
+  title        String
+  mode         ContestMode @default(SOLO)
+  teamAScore   Int         @default(0)
+  teamBScore   Int         @default(0)
+  teamCScore   Int         @default(0)
+  currentRound RoundType   @default(ROUND_ONE)
+  createdAt    DateTime    @default(now())
+}
+
+model Topic {
+  id          String  @id @default(cuid())
+  subject     Subject
+  name        String
+  description String
+}
